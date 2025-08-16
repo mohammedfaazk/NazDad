@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">eAutoSpares</string>
+    
+    <!-- Deep linking -->
+    <string name="deep_link_scheme">eautospares</string>
+    
+    <!-- Permissions -->
+    <string name="camera_permission_title">Camera Permission</string>
+    <string name="camera_permission_message">This app needs access to camera to scan QR codes and take photos of parts.</string>
+    <string name="location_permission_title">Location Permission</string>
+    <string name="location_permission_message">This app needs access to your location to find nearby auto parts stores.</string>
+    <string name="storage_permission_title">Storage Permission</string>
+    <string name="storage_permission_message">This app needs access to storage to save and share images.</string>
+    
+    <!-- Network states -->
+    <string name="network_error">No internet connection. Please check your network settings.</string>
+    <string name="server_error">Server is temporarily unavailable. Please try again later.</string>
+    
+    <!-- Loading messages -->
+    <string name="loading_data">Loading data...</string>
+    <string name="processing_request">Processing your request...</string>
+    
+    <!-- Common actions -->
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    
+    <!-- Notification channels -->
+    <string name="notification_channel_orders">Order Updates</string>
+    <string name="notification_channel_promotions">Promotions</string>
+    <string name="notification_channel_general">General</string>
+</resources>

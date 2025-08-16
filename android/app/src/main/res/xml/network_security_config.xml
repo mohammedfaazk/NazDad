@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Production configuration -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">api.eautospares.com</domain>
+        <domain includeSubdomains="true">staging-api.eautospares.com</domain>
+        
+        <!-- Certificate pinning for production API -->
+        <pin-set expiration="2025-12-31">
+            <!-- Replace with your actual certificate pins -->
+            <pin digest="SHA-256">AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</pin>
+            <pin digest="SHA-256">BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=</pin>
+        </pin-set>
+        
+        <!-- Trust custom CA for staging if needed -->
+        <trust-anchors>
+            <certificates src="system"/>
+            <!-- Uncomment for custom CA in staging -->
+            <!-- <certificates src="user"/> -->
+        </trust-anchors>
+    </domain-config>
+    
+    <!-- Allow cleartext traffic only for development -->
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- Development servers -->
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+        <domain includeSubdomains="true">dev.eautospares.com</domain>
+    </domain-config>
+    
+    <!-- Block known malicious domains -->
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">example-malicious-domain.com</domain>
+        <!-- Add other domains to block -->
+    </domain-config>
+    
+    <!-- Debug overrides (only in debug builds) -->
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="user"/>
+            <certificates src="system"/>
+        </trust-anchors>
+    </debug-overrides>
+    
+    <!-- Base configuration for all other domains -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>
